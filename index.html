@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Function Editor</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ヘッダー -->
+  <header id="app-header">
+    <div class="header-left">
+      <span class="app-logo">⚡</span>
+      <span class="app-title">AI Function Editor</span>
+      <span class="project-name" id="project-name-display">---</span>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-ghost" id="btn-new">新規作成</button>
+      <button class="btn btn-primary" id="btn-save">保存</button>
+      <button class="btn btn-ghost" id="btn-export">エクスポート</button>
+      <label class="btn btn-ghost" id="btn-import-label">
+        インポート
+        <input type="file" id="import-file-input" accept=".json" style="display:none" />
+      </label>
+      <button class="btn btn-danger-ghost" id="btn-reset">サンプルに戻す</button>
+    </div>
+  </header>
+
+  <!-- メインレイアウト -->
+  <div id="app-body">
+
+    <!-- 左サイドバー: タブ -->
+    <nav id="left-sidebar">
+      <div class="tab-list">
+        <button class="tab-btn active" data-tab="main">
+          <span class="tab-icon">Ƒ</span>
+          <span>main</span>
+        </button>
+        <button class="tab-btn" data-tab="register">
+          <span class="tab-icon">⇄</span>
+          <span>register</span>
+        </button>
+        <button class="tab-btn" data-tab="state">
+          <span class="tab-icon">◈</span>
+          <span>state</span>
+        </button>
+        <button class="tab-btn" data-tab="project">
+          <span class="tab-icon">⟨/⟩</span>
+          <span>project</span>
+        </button>
+        <button class="tab-btn" data-tab="run">
+          <span class="tab-icon">▶</span>
+          <span>実行</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 中央メインエリア -->
+    <main id="center-panel">
+      <div class="tab-panel active" id="tab-main">
+        <div class="panel-header">
+          <h2>main — 関数定義</h2>
+          <button class="btn btn-sm btn-primary" id="main-add-btn">＋ 関数追加</button>
+        </div>
+        <div id="main-editor-container"></div>
+      </div>
+
+      <div class="tab-panel" id="tab-register">
+        <div class="panel-header">
+          <h2>register — アクション定義</h2>
+          <button class="btn btn-sm btn-primary" id="register-add-btn">＋ アクション追加</button>
+        </div>
+        <div id="register-editor-container"></div>
+      </div>
+
+      <div class="tab-panel" id="tab-state">
+        <div class="panel-header">
+          <h2>state — データ保管庫</h2>
+          <button class="btn btn-sm btn-primary" id="state-add-btn">＋ キー追加</button>
+        </div>
+        <div id="state-editor-container"></div>
+      </div>
+
+      <div class="tab-panel" id="tab-project">
+        <div class="panel-header">
+          <h2>project — 関数実装</h2>
+        </div>
+        <div id="project-editor-container"></div>
+      </div>
+
+      <div class="tab-panel" id="tab-run">
+        <div class="panel-header">
+          <h2>実行パネル</h2>
+        </div>
+        <div id="run-panel-container"></div>
+      </div>
+    </main>
+
+    <!-- 右サイドバー -->
+    <aside id="right-sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">現在の state</div>
+        <div id="state-view-container"></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">検証エラー <span id="error-count-badge" class="badge badge-error" style="display:none"></span></div>
+        <div id="log-view-container"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 下部: データフロー可視化 -->
+  <div id="trace-area">
+    <div class="trace-header">
+      <span>データフロー可視化</span>
+      <button class="btn btn-ghost btn-sm" id="btn-clear-trace">クリア</button>
+    </div>
+    <div id="trace-view-container">
+      <div class="trace-empty">アクションを実行するとここにトレースが表示されます</div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
